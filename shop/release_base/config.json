@@ -1,0 +1,11 @@
+{
+  "cache_max_entries": 60,
+  "cache_ttl_s": 30,
+  "db_pool_size": 10,
+  "log_level": "INFO",
+  "log_retention_mb": 12,
+  "orders_page_size": 40,
+  "payments_charge_path": "/v1/charge",
+  "payments_timeout_ms": 1500,
+  "shipping_banner": "Free shipping over $50"
+}

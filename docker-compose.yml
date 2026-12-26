@@ -1,0 +1,109 @@
+name: nightwatch
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: nw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nightwatch}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nw -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  payments:
+    build: ./shop
+    command: uvicorn shop.payments:app --host 0.0.0.0 --port 8002 --log-level warning
+    environment: &shopenv
+      SHOP_DATABASE_URL: postgresql://nw:${POSTGRES_PASSWORD:-nightwatch}@postgres:5432/shop
+      SHOP_RO_PASSWORD: ${SHOP_RO_PASSWORD:-nightwatch_ro}
+      PAYMENTS_URL: http://payments:8002
+      SHOP_URL: http://shop:8001
+      NIGHTWATCH_URL: http://nightwatch:8000
+      OPS_TOKEN: ${OPS_TOKEN:-change-me}
+      SHOP_DATA_DIR: /data
+      SHOP_RELEASES_DIR: /releases
+    restart: unless-stopped
+
+  shop:
+    build: ./shop
+    command: uvicorn shop.main:app --host 0.0.0.0 --port 8001 --log-level warning
+    environment: *shopenv
+    depends_on:
+      postgres: { condition: service_healthy }
+      payments: { condition: service_started }
+      nightwatch: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8001/healthz', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 60s
+    ports: ["127.0.0.1:8001:8001"]
+    restart: unless-stopped
+
+  loadgen:
+    build: ./shop
+    command: python -m shop.loadgen
+    environment: *shopenv
+    depends_on:
+      shop: { condition: service_healthy }
+    restart: unless-stopped
+
+  nightwatch:
+    build: ./core
+    environment:
+      NW_DATABASE_URL: postgresql://nw:${POSTGRES_PASSWORD:-nightwatch}@postgres:5432/nightwatch
+      NW_SHOP_RO_URL: postgresql://nightwatch_ro:${SHOP_RO_PASSWORD:-nightwatch_ro}@postgres:5432/shop
+      SHOP_URL: http://shop:8001
+      OPS_TOKEN: ${OPS_TOKEN:-change-me}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      NW_LLM_MODEL: ${NW_LLM_MODEL:-}
+      NW_RULES_STEP_DELAY_S: ${NW_RULES_STEP_DELAY_S:-0.7}
+      NW_TIMEZONE: ${NW_TIMEZONE:-Asia/Kolkata}
+      NW_APPROVER_TOKEN: ${NW_APPROVER_TOKEN:-}
+      NW_DASHBOARD_URL: ${NW_DASHBOARD_URL:-http://localhost:3000}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      NW_RUNBOOKS_DIR: /runbooks
+      NW_BENCH_DIR: /bench
+    volumes: ["./runbooks:/runbooks:ro", "./bench:/bench:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/healthz', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 60s
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+
+  dashboard:
+    build: ./web
+    environment:
+      NIGHTWATCH_URL: http://nightwatch:8000
+    depends_on:
+      nightwatch: { condition: service_healthy }
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+  # docker compose --profile bench run --rm bench
+  bench:
+    profiles: [bench]
+    build: ./core
+    command: python /bench/run.py
+    user: root  # writes results into the mounted ./bench folder
+    environment:
+      NIGHTWATCH_URL: http://nightwatch:8000
+      SHOP_URL: http://shop:8001
+      OPS_TOKEN: ${OPS_TOKEN:-change-me}
+      NW_APPROVER_TOKEN: ${NW_APPROVER_TOKEN:-}
+    volumes: ["./bench:/bench"]
+
+volumes:
+  pgdata:

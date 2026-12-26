@@ -1,0 +1,2 @@
+line-length = 200
+extend-exclude = ["shop/.releases"]

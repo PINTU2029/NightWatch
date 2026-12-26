@@ -1,0 +1,593 @@
+{
+ "engine": "rules engine",
+ "ran_at": "2026-12-26T14:54:28.005093+00:00",
+ "total": 20,
+ "correct": 20,
+ "recovered": 20,
+ "median_detect_s": 6.0,
+ "median_diagnose_s": 8.3,
+ "median_resolve_s": 26.0,
+ "tokens": 0,
+ "scenarios": [
+  {
+   "key": "db_index",
+   "title": "Orders index dropped by a migration",
+   "expected": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.9,
+   "incident_id": 5,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.97,
+   "said": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "headline": "v2.14.11 dropped the index behind order history, so every lookup scans the whole table."
+   },
+   "recovered": true,
+   "resolve_s": 28.0
+  },
+  {
+   "key": "memory_leak",
+   "title": "Product cache never evicts",
+   "expected": {
+    "category": "memory_leak",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 27.9,
+   "incident_id": 6,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 7.5,
+   "tool_calls": 4,
+   "tokens": 0,
+   "confidence": 0.94,
+   "said": {
+    "category": "memory_leak",
+    "action": "rollback_deploy",
+    "headline": "v2.14.13 stopped the product cache from evicting entries, so memory grows without limit."
+   },
+   "recovered": true,
+   "resolve_s": 16.0
+  },
+  {
+   "key": "bad_deploy",
+   "title": "Unknown coupon crashes pricing",
+   "expected": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 13.7,
+   "incident_id": 7,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 8.3,
+   "tool_calls": 5,
+   "tokens": 0,
+   "confidence": 0.92,
+   "said": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "headline": "v2.14.15 introduced a crash in pricing.py."
+   },
+   "recovered": true,
+   "resolve_s": 24.0
+  },
+  {
+   "key": "payments_outage",
+   "title": "Payment provider returns 503",
+   "expected": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "deploy": false
+   },
+   "detect_s": 5.5,
+   "incident_id": 8,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.92,
+   "said": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "headline": "The payment provider is failing, and our code is not the cause."
+   },
+   "recovered": true,
+   "resolve_s": 28.0
+  },
+  {
+   "key": "disk_backup",
+   "title": "Backup job fills the disk",
+   "expected": {
+    "category": "disk_exhaustion",
+    "action": "purge_backups",
+    "deploy": false
+   },
+   "detect_s": 17.9,
+   "incident_id": 9,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 6.8,
+   "tool_calls": 3,
+   "tokens": 0,
+   "confidence": 0.9,
+   "said": {
+    "category": "disk_exhaustion",
+    "action": "purge_backups",
+    "headline": "A backup job is filling the data volume."
+   },
+   "recovered": true,
+   "resolve_s": 14.0
+  },
+  {
+   "key": "n_plus_one",
+   "title": "N+1 queries in order history",
+   "expected": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.9,
+   "incident_id": 10,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.9,
+   "said": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "headline": "v2.14.22 made a query far slower: it now runs extra queries for every row, an N+1 pattern."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "connection_leak",
+   "title": "Checkout leaks a DB connection when out of stock",
+   "expected": {
+    "category": "connection_leak",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 25.6,
+   "incident_id": 11,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 8.3,
+   "tool_calls": 5,
+   "tokens": 0,
+   "confidence": 0.95,
+   "said": {
+    "category": "connection_leak",
+    "action": "rollback_deploy",
+    "headline": "v2.14.25 leaks a database connection whenever an item is out of stock."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "payment_timeout",
+   "title": "Payment timeout set below real latency",
+   "expected": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.8,
+   "incident_id": 12,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.93,
+   "said": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "headline": "v2.14.27 shipped a wrong payment setting, so checkout is failing."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "payment_path",
+   "title": "Payment endpoint path is wrong",
+   "expected": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.7,
+   "incident_id": 13,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.93,
+   "said": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "headline": "v2.14.29 shipped a wrong payment setting, so checkout is failing."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "cast_query",
+   "title": "Cast on indexed column disables the index",
+   "expected": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.6,
+   "incident_id": 14,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.9,
+   "said": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "headline": "v2.14.31 made a query far slower: it now casts the indexed column, so Postgres cannot use the index."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "cpu_burn",
+   "title": "Brute-force promo search blocks the event loop",
+   "expected": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 9.7,
+   "incident_id": 15,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 8.3,
+   "tool_calls": 5,
+   "tokens": 0,
+   "confidence": 0.93,
+   "said": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "headline": "v2.14.34 blocks the event loop, so every route is slow."
+   },
+   "recovered": true,
+   "resolve_s": 24.0
+  },
+  {
+   "key": "blocking_sleep",
+   "title": "time.sleep inside an async handler",
+   "expected": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.6,
+   "incident_id": 16,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 8.2,
+   "tool_calls": 5,
+   "tokens": 0,
+   "confidence": 0.93,
+   "said": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "headline": "v2.14.37 blocks the event loop, so every route is slow."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "validation",
+   "title": "Checkout rejects single-item carts",
+   "expected": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 9.8,
+   "incident_id": 17,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.9,
+   "said": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "headline": "v2.14.40 made validation too strict, so normal orders are refused."
+   },
+   "recovered": true,
+   "resolve_s": 24.0
+  },
+  {
+   "key": "debug_logs",
+   "title": "Debug logging fills the disk",
+   "expected": {
+    "category": "disk_exhaustion",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 17.8,
+   "incident_id": 18,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 7.6,
+   "tool_calls": 4,
+   "tokens": 0,
+   "confidence": 0.93,
+   "said": {
+    "category": "disk_exhaustion",
+    "action": "rollback_deploy",
+    "headline": "v2.14.43 turned on verbose logging and the logs are filling the disk."
+   },
+   "recovered": true,
+   "resolve_s": 14.0
+  },
+  {
+   "key": "schema_rename",
+   "title": "Migration renames a column the code still reads",
+   "expected": {
+    "category": "schema_mismatch",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 6.0,
+   "incident_id": 19,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 8.3,
+   "tool_calls": 5,
+   "tokens": 0,
+   "confidence": 0.97,
+   "said": {
+    "category": "schema_mismatch",
+    "action": "rollback_deploy",
+    "headline": "v2.14.46 renamed a database column that the code still reads."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "wildcard_search",
+   "title": "Leading-wildcard search scans every product",
+   "expected": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.9,
+   "incident_id": 20,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 8.3,
+   "tool_calls": 5,
+   "tokens": 0,
+   "confidence": 0.9,
+   "said": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "headline": "v2.14.48 made a query far slower: it now searches with a leading wildcard, so no index applies."
+   },
+   "recovered": true,
+   "resolve_s": 24.0
+  },
+  {
+   "key": "index_hidden",
+   "title": "Dropped index with two innocent deploys after it",
+   "expected": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.7,
+   "incident_id": 21,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 10.4,
+   "tool_calls": 8,
+   "tokens": 0,
+   "confidence": 0.97,
+   "said": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "headline": "v2.14.50 dropped the index behind order history, so every lookup scans the whole table."
+   },
+   "recovered": true,
+   "resolve_s": 28.0
+  },
+  {
+   "key": "payments_slow",
+   "title": "Payment provider is slow",
+   "expected": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "deploy": false
+   },
+   "detect_s": 7.5,
+   "incident_id": 22,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 9.0,
+   "tool_calls": 6,
+   "tokens": 0,
+   "confidence": 0.92,
+   "said": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "headline": "The payment provider is failing, and our code is not the cause."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "lock",
+   "title": "Idle transaction holds a table lock",
+   "expected": {
+    "category": "lock_contention",
+    "action": "terminate_db_session",
+    "deploy": false
+   },
+   "detect_s": 7.9,
+   "incident_id": 23,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 7.2,
+   "tool_calls": 3,
+   "tokens": 0,
+   "confidence": 0.95,
+   "said": {
+    "category": "lock_contention",
+    "action": "terminate_db_session",
+    "headline": "A stuck inventory-sync transaction is holding a lock that checkout needs."
+   },
+   "recovered": true,
+   "resolve_s": 24.0
+  },
+  {
+   "key": "traffic_surge",
+   "title": "One client floods search",
+   "expected": {
+    "category": "traffic_surge",
+    "action": "block_client",
+    "deploy": false
+   },
+   "detect_s": 5.8,
+   "incident_id": 24,
+   "engine": "rules engine",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 6.9,
+   "tool_calls": 3,
+   "tokens": 0,
+   "confidence": 0.93,
+   "said": {
+    "category": "traffic_surge",
+    "action": "block_client",
+    "headline": "One client, partner-feed-7, is flooding /search."
+   },
+   "recovered": true,
+   "resolve_s": 22.0
+  }
+ ]
+}

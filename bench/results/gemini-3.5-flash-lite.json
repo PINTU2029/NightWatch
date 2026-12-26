@@ -1,0 +1,591 @@
+{
+ "engine": "gemini-3.5-flash-lite",
+ "ran_at": "2026-12-26T16:38:45.571595+00:00",
+ "total": 20,
+ "correct": 19,
+ "recovered": 19,
+ "median_detect_s": 6.2,
+ "median_diagnose_s": 25.5,
+ "median_resolve_s": 42.0,
+ "tokens": 667290,
+ "scenarios": [
+  {
+   "key": "db_index",
+   "title": "Orders index dropped by a migration",
+   "expected": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.8,
+   "incident_id": 1,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 25.9,
+   "tool_calls": 6,
+   "tokens": 30024,
+   "confidence": 1.0,
+   "said": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "headline": "Dropping orders_customer_created_idx in deploy ad8d90b caused sequential scans and high /orders latency"
+   },
+   "recovered": true,
+   "resolve_s": 46.0
+  },
+  {
+   "key": "memory_leak",
+   "title": "Product cache never evicts",
+   "expected": {
+    "category": "memory_leak",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 30.0,
+   "incident_id": 2,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 16.6,
+   "tool_calls": 6,
+   "tokens": 30058,
+   "confidence": 1.0,
+   "said": {
+    "category": "memory_leak",
+    "action": "rollback_deploy",
+    "headline": "Memory leak caused by deploy 9222624 removing cache size limits and adding unique request IDs to cache keys."
+   },
+   "recovered": true,
+   "resolve_s": 26.0
+  },
+  {
+   "key": "bad_deploy",
+   "title": "Unknown coupon crashes pricing",
+   "expected": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.6,
+   "incident_id": 3,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 17.2,
+   "tool_calls": 5,
+   "tokens": 24779,
+   "confidence": 1.0,
+   "said": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "headline": "Checkout error rate spiked due to KeyError on unknown coupon codes introduced in deploy 35ebc05"
+   },
+   "recovered": true,
+   "resolve_s": 32.0
+  },
+  {
+   "key": "payments_outage",
+   "title": "Payment provider returns 503",
+   "expected": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "deploy": false
+   },
+   "detect_s": 5.8,
+   "incident_id": 4,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 38.6,
+   "tool_calls": 9,
+   "tokens": 38641,
+   "confidence": 1.0,
+   "said": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "headline": "External payment provider returning 503 errors causing checkout failures"
+   },
+   "recovered": true,
+   "resolve_s": 56.0
+  },
+  {
+   "key": "disk_backup",
+   "title": "Backup job fills the disk",
+   "expected": {
+    "category": "disk_exhaustion",
+    "action": "purge_backups",
+    "deploy": false
+   },
+   "detect_s": 17.8,
+   "incident_id": 5,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 24.2,
+   "tool_calls": 5,
+   "tokens": 19779,
+   "confidence": 1.0,
+   "said": {
+    "category": "disk_exhaustion",
+    "action": "purge_backups",
+    "headline": "Disk exhaustion caused by uncleaned backup files accumulating in /data/backups"
+   },
+   "recovered": true,
+   "resolve_s": 32.0
+  },
+  {
+   "key": "n_plus_one",
+   "title": "N+1 queries in order history",
+   "expected": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 6.0,
+   "incident_id": 6,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 21.4,
+   "tool_calls": 3,
+   "tokens": 17056,
+   "confidence": 1.0,
+   "said": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "headline": "Deploy adcfcd5 introduced an N+1 query pattern in /orders, spiking database queries and latency."
+   },
+   "recovered": true,
+   "resolve_s": 38.0
+  },
+  {
+   "key": "connection_leak",
+   "title": "Checkout leaks a DB connection when out of stock",
+   "expected": {
+    "category": "connection_leak",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 20.0,
+   "incident_id": 7,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 27.9,
+   "tool_calls": 5,
+   "tokens": 29991,
+   "confidence": 1.0,
+   "said": {
+    "category": "connection_leak",
+    "action": "rollback_deploy",
+    "headline": "Database connection pool exhaustion caused by unreleased connection leak in checkout.py following deploy v2.14.15"
+   },
+   "recovered": true,
+   "resolve_s": 46.0
+  },
+  {
+   "key": "payment_timeout",
+   "title": "Payment timeout set below real latency",
+   "expected": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 6.0,
+   "incident_id": 8,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 25.0,
+   "tool_calls": 5,
+   "tokens": 25041,
+   "confidence": 1.0,
+   "said": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "headline": "Checkout is failing because deploy d708ad7 lowered the payment timeout to 20ms, causing all payment requests to time out."
+   },
+   "recovered": true,
+   "resolve_s": 42.0
+  },
+  {
+   "key": "payment_path",
+   "title": "Payment endpoint path is wrong",
+   "expected": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.5,
+   "incident_id": 9,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 40.6,
+   "tool_calls": 6,
+   "tokens": 37304,
+   "confidence": 1.0,
+   "said": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "headline": "Checkout failing with 88% error rate due to invalid payment endpoint configuration in recent deploy v2.14.19."
+   },
+   "recovered": true,
+   "resolve_s": 58.0
+  },
+  {
+   "key": "cast_query",
+   "title": "Cast on indexed column disables the index",
+   "expected": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.6,
+   "incident_id": 10,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 46.0,
+   "tool_calls": 7,
+   "tokens": 36367,
+   "confidence": 1.0,
+   "said": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "headline": "Order latency spiked 18x due to a deploy casting customer_id to text and bypassing the index."
+   },
+   "recovered": true,
+   "resolve_s": 64.0
+  },
+  {
+   "key": "cpu_burn",
+   "title": "Brute-force promo search blocks the event loop",
+   "expected": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 8.3,
+   "incident_id": 11,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 18.8,
+   "tool_calls": 6,
+   "tokens": 36073,
+   "confidence": 1.0,
+   "said": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "headline": "Recent deploy introduced an O(n^2) loop in pricing.py that blocked the event loop and exhausted the database pool, causing service-wide high latency."
+   },
+   "recovered": true,
+   "resolve_s": 41.5
+  },
+  {
+   "key": "blocking_sleep",
+   "title": "time.sleep inside an async handler",
+   "expected": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 6.4,
+   "incident_id": 12,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 28.0,
+   "tool_calls": 7,
+   "tokens": 47561,
+   "confidence": 1.0,
+   "said": {
+    "category": "blocking_code",
+    "action": "rollback_deploy",
+    "headline": "Deploy bd57854 introduced a blocking time.sleep call in checkout.py, causing event loop starvation and connection pool exhaustion."
+   },
+   "recovered": true,
+   "resolve_s": 45.5
+  },
+  {
+   "key": "validation",
+   "title": "Checkout rejects single-item carts",
+   "expected": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 9.7,
+   "incident_id": 13,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 24.6,
+   "tool_calls": 10,
+   "tokens": 69939,
+   "confidence": 1.0,
+   "said": {
+    "category": "code_bug",
+    "action": "rollback_deploy",
+    "headline": "Checkout rejected requests spiked due to a buggy quantity validation change in version v2.14.30."
+   },
+   "recovered": true,
+   "resolve_s": 40.0
+  },
+  {
+   "key": "debug_logs",
+   "title": "Debug logging fills the disk",
+   "expected": {
+    "category": "disk_exhaustion",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 15.8,
+   "incident_id": 14,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 22.3,
+   "tool_calls": 6,
+   "tokens": 39738,
+   "confidence": 1.0,
+   "said": {
+    "category": "bad_config",
+    "action": "rollback_deploy",
+    "headline": "Deploy 855a76f misconfigured log retention and level, causing rapid disk filling via verbose debug logging."
+   },
+   "recovered": true,
+   "resolve_s": 30.0
+  },
+  {
+   "key": "schema_rename",
+   "title": "Migration renames a column the code still reads",
+   "expected": {
+    "category": "schema_mismatch",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.6,
+   "incident_id": 15,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 23.9,
+   "tool_calls": 6,
+   "tokens": 43100,
+   "confidence": 1.0,
+   "said": {
+    "category": "schema_mismatch",
+    "action": "rollback_deploy",
+    "headline": "Deploy ba9a31b renamed price_cents to unit_price_cents in the database schema without updating application code queries, causing 100% error rate on product pages."
+   },
+   "recovered": true,
+   "resolve_s": 40.0
+  },
+  {
+   "key": "wildcard_search",
+   "title": "Leading-wildcard search scans every product",
+   "expected": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.7,
+   "incident_id": 16,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 30.5,
+   "tool_calls": 5,
+   "tokens": 25497,
+   "confidence": 1.0,
+   "said": {
+    "category": "inefficient_query",
+    "action": "rollback_deploy",
+    "headline": "Search p95 latency increased by 9x due to an inefficient query with a leading wildcard and no index usage introduced in deploy e91f150."
+   },
+   "recovered": true,
+   "resolve_s": 48.0
+  },
+  {
+   "key": "index_hidden",
+   "title": "Dropped index with two innocent deploys after it",
+   "expected": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "deploy": true
+   },
+   "detect_s": 5.8,
+   "incident_id": 17,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 42.3,
+   "tool_calls": 7,
+   "tokens": 37408,
+   "confidence": 1.0,
+   "said": {
+    "category": "missing_index",
+    "action": "rollback_deploy",
+    "headline": "Dropping orders_customer_created_idx in deploy 8e64981 caused a full table scan and increased /orders p95 latency from 5ms to 39ms."
+   },
+   "recovered": true,
+   "resolve_s": 60.0
+  },
+  {
+   "key": "payments_slow",
+   "title": "Payment provider is slow",
+   "expected": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "deploy": false
+   },
+   "detect_s": 7.7,
+   "incident_id": 18,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 27.0,
+   "tool_calls": 7,
+   "tokens": 29129,
+   "confidence": 0.98,
+   "said": {
+    "category": "dependency_failure",
+    "action": "failover_payments",
+    "headline": "External payment provider latency spike causing slow checkout p95 latency"
+   },
+   "recovered": true,
+   "resolve_s": 44.0
+  },
+  {
+   "key": "lock",
+   "title": "Idle transaction holds a table lock",
+   "expected": {
+    "category": "lock_contention",
+    "action": "terminate_db_session",
+    "deploy": false
+   },
+   "detect_s": 7.8,
+   "incident_id": 19,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": false
+   },
+   "correct": false,
+   "diagnose_s": 25.2,
+   "tool_calls": 7,
+   "tokens": 28916,
+   "confidence": 0.99,
+   "said": {
+    "category": "lock_contention",
+    "action": "escalate_to_human",
+    "headline": "Database lock contention on the inventory table caused by an idle-in-transaction session from inventory-sync, leading to timeouts across checkout and order routes."
+   }
+  },
+  {
+   "key": "traffic_surge",
+   "title": "One client floods search",
+   "expected": {
+    "category": "traffic_surge",
+    "action": "block_client",
+    "deploy": false
+   },
+   "detect_s": 7.9,
+   "incident_id": 20,
+   "engine": "gemini-3.5-flash-lite",
+   "checks": {
+    "category": true,
+    "deploy": true,
+    "action": true
+   },
+   "correct": true,
+   "diagnose_s": 26.6,
+   "tool_calls": 5,
+   "tokens": 20889,
+   "confidence": 1.0,
+   "said": {
+    "category": "traffic_surge",
+    "action": "block_client",
+    "headline": "Traffic surge caused by a single client (partner-feed-7) hammering the search endpoint"
+   },
+   "recovered": true,
+   "resolve_s": 42.0
+  }
+ ]
+}
